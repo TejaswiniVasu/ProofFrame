@@ -2,7 +2,7 @@
 
 **A $20 promise. A $24 checkout.** Find the gap with browser evidence.
 
-[Explore the public demo](https://tejaswinivasu.github.io/ProofFrame/) · [Try the Orbit fixture](https://tejaswinivasu.github.io/ProofFrame/promises.html)
+[Watch the 50-second demo](https://youtu.be/OUREMjwnIfE) · [Explore the public demo](https://tejaswinivasu.github.io/ProofFrame/) · [Try the Orbit fixture](https://tejaswinivasu.github.io/ProofFrame/promises.html)
 
 Open **View checkout**, inspect both screens and download an issue brief. Run **Run patched** and compare the same journey after the fix. New replay offers two releases in twelve browser locales. The public site replays recorded Chrome runs, without sending visitor information to a model. The linked Orbit pages are interactive. Replay history is temporary.
 

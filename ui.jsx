@@ -220,6 +220,7 @@ function App() {
                 {replay ? (
                   <>
                     The public demo runs without keys.{" "}
+                    <a href="https://youtu.be/OUREMjwnIfE" target="_blank" rel="noreferrer">Watch the 50-second demo</a>{" · "}
                     <a href="https://github.com/TejaswiniVasu/ProofFrame">
                       Get the connected edition on GitHub
                     </a>
