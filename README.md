@@ -59,3 +59,9 @@ References
 - https://docs.tavily.com/documentation/api-reference/endpoint/extract
 - https://docs.composio.dev/reference/api-reference/tools/postToolsExecuteByToolSlug
 
+
+## Reproduce the GitHub handoff
+
+Run `node sample-issue.js` to preview the checkout issue offline. The payload includes links to both captures and the recorded model response. The sender uses Composio's GITHUB_CREATE_AN_ISSUE tool. A connected GitHub account and explicit approval are required for delivery. Grant public_repo only. GitHub applies this permission across public repositories.
+
+The sample sender restricts its destination to TejaswiniVasu/ProofFrame. Only the maintainer should use the --send flag. It writes a local pending receipt before sending and refuses to rerun if a receipt exists. After an ambiguous response check the repository and Composio logs before any retry. The local dashboard supports other configured destinations after separate approval. The hosted site never holds an API key.

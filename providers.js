@@ -130,4 +130,5 @@ export async function send(name, f) {
     throw Error(
       "Composio did not confirm delivery. Check logs before retrying.",
     );
+  return r.data;
 }
