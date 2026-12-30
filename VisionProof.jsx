@@ -20,6 +20,7 @@ export function VisionProof({ compact = false, open }) {
       ) : (
         <>
           <p>{result.observed}</p>
+          <a href="https://github.com/TejaswiniVasu/ProofFrame/issues/1" target="_blank" rel="noreferrer">View GitHub issue #1 · sent via Composio ↗</a>
           <div className="proofLinks">
             <span>
               Nebius Token Factory · saved run ·{" "}

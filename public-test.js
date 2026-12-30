@@ -42,6 +42,7 @@ try {
   await p.getByText("View checkout").waitFor();
   await shot("main");
   await p.getByText("Inspect AI result ↗").click();
+  await p.locator('a[href="https://github.com/TejaswiniVasu/ProofFrame/issues/1"]').waitFor({timeout:6000});
   assert.match(await p.locator(".detailProof").innerText(), /service fee/);
   await p.keyboard.press("Escape");
   assert.equal(await p.locator("button.row").count(), 10);
