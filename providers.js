@@ -15,9 +15,28 @@ export const config = {
     ]),
   ),
 };
+export function checkAccess(...names) {
+  for (const name of names) {
+    if (!e[name + "_API_KEY"] || e["PF_FREE_" + name] !== "yes")
+      throw Error(
+        name +
+          " disabled. Confirm free balance and disable paid overages before enabling PF_FREE_" +
+          name +
+          ".",
+      );
+  }
+}
 async function post(url, key, body) {
+  const provider = {
+    "api.tavily.com": "TAVILY",
+    "api.tokenfactory.nebius.com": "NEBIUS",
+    "backend.composio.dev": "COMPOSIO",
+  }[new URL(url).hostname];
+  if (!provider) throw Error("Unexpected API host");
+  checkAccess(provider);
   const r = await fetch(url, {
     method: "POST",
+    redirect: "error",
     headers: { "Content-Type": "application/json", ...key },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(80000),
@@ -31,6 +50,7 @@ export async function discover(url) {
   const search = await post("https://api.tavily.com/search", auth, {
     query: domain + " pricing features promises help",
     include_domains: [domain],
+    search_depth: "basic",
     max_results: 4,
   });
   const urls = [
@@ -41,7 +61,10 @@ export async function discover(url) {
         .filter((x) => new URL(x).origin === config.origin),
     ]),
   ];
-  const pages = await post("https://api.tavily.com/extract", auth, { urls });
+  const pages = await post("https://api.tavily.com/extract", auth, {
+    urls,
+    extract_depth: "basic",
+  });
   if (!pages.results.length) throw Error("No public text extracted");
   return pages.results
     .filter((x) => urls.includes(x.url))

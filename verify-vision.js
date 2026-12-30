@@ -1,12 +1,9 @@
 import { readFileSync } from "node:fs";
 import { infer } from "./providers.js";
 import assert from "node:assert/strict";
-if (
-  !process.env.NEBIUS_API_KEY ||
-  process.env.PF_FREE_CREDITS_CONFIRMED !== "yes"
-)
+if (!process.env.NEBIUS_API_KEY || process.env.PF_FREE_NEBIUS !== "yes")
   throw Error(
-    "Check that free credits cover one request and paid overage is disabled. Set PF_FREE_CREDITS_CONFIRMED=yes only after checking.",
+    "Check that free credits cover one request and paid overage is disabled. Set PF_FREE_NEBIUS=yes only after checking.",
   );
 const images = ["a", "b"].map((x) =>
   readFileSync("docs/captures/hi0-3" + x + ".jpg"),

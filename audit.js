@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import { writeFileSync } from "node:fs";
-import { infer, discover, config } from "./providers.js";
+import { infer, discover, config, checkAccess } from "./providers.js";
 import { cases, languages } from "./fixture.js";
 export async function run(a, publish, base, dir) {
   const log = (s) => {
@@ -15,6 +15,7 @@ export async function run(a, publish, base, dir) {
   try {
     let jobs = [];
     if (a.live) {
+      checkAccess("NEBIUS", "TAVILY");
       log("Discovering public claims with Tavily");
       const pages = await discover(a.url);
       log("Planning visual checks with Nemotron");

@@ -20,7 +20,7 @@ The public release contains 240 browser checks with paired screenshots from a fi
 
 Run npm ci, npm test, npm run build and node public-test.js. npm run captures regenerates the public dataset from the bundled fixture. node regression.js hi compares releases with a timestamped report in data/regression. A public GitHub Actions workflow checks the sample weekly and on demand. It has no sponsor keys.
 
-For a single connected vision test, check the credit balance and disable paid overages first. Add PF_FREE_CREDITS_CONFIRMED=yes to the local .env and run node --env-file=.env verify-vision.js. This sends only the two checkout images. It checks the quoted price, total and discrepancy. The flag records your confirmation and cannot enforce the provider's billing policy. Remove the flag afterward.
+For a single connected vision test, check the credit balance and disable paid overages first. Add PF_FREE_NEBIUS=yes to the local .env and run node --env-file=.env verify-vision.js. This sends only the two checkout images. It checks the quoted price, total and discrepancy. The flag records your confirmation and cannot enforce the provider's billing policy. Remove the flag afterward.
 
 ## Local setup
 
@@ -36,6 +36,10 @@ Open http://127.0.0.1:4319 (use this exact host). To seed an empty workspace use
 Choose New audit → Orbit Original → Hindi. Watch the browser captures arrive. Inspect Checkout to see the advertised $20 and observed $24, including the fee. Click either image to open the original. Review the steps, filter failures, export JSON or print to PDF with filters cleared. Run Orbit Patched in Hindi to see the change. Historical comparisons use the most recent completed run of the same product and locale.
 
 Eight checks are scored. Five fail in the original Hindi fixture. Three pass, giving 38% after rounding. All eight pass in the patched version. Two stay unscored because a download button does not prove delivery and permanent deletion is deliberately not confirmed. English already passes localization in the original fixture. Twelve browser locales are available. Only the patched sample checkout label is translated. The keyboard check verifies focus, not complete accessibility.
+
+## Free-credit controls
+
+Outbound API calls default to off. After checking each provider's remaining free allowance and disabling paid overages, enable only the verified services for the current session with PF_FREE_NEBIUS=yes, PF_FREE_TAVILY=yes or PF_FREE_COMPOSIO=yes. A full audit needs both Nebius and Tavily enabled before discovery. Budget for one basic Search and one basic Extract of up to five pages plus up to five model requests per audit. These switches cannot check balances or enforce billing limits at the provider. Clear them when finished.
 
 ## Optional connected mode
 

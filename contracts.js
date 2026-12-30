@@ -38,6 +38,17 @@ global.fetch = async (url, opts) => {
   assert.ok(body.connected_account_id);
   return Response.json({ successful: true });
 };
+for (const n of ["NEBIUS", "TAVILY", "COMPOSIO"])
+  delete process.env["PF_FREE_" + n];
+await assert.rejects(discover("https://sample.example/"), /TAVILY disabled/);
+await assert.rejects(infer("blocked"), /NEBIUS disabled/);
+await assert.rejects(send("Slack", { steps: [] }), /COMPOSIO disabled/);
+assert.equal(calls.length, 0);
+Object.assign(process.env, {
+  PF_FREE_NEBIUS: "yes",
+  PF_FREE_TAVILY: "yes",
+  PF_FREE_COMPOSIO: "yes",
+});
 assert.equal((await discover("https://sample.example/"))[0].text, "Free");
 assert.equal((await infer("test", [Buffer.from("fixture")])).status, "Review");
 for (const name of ["GitHub", "Slack", "Linear"])
