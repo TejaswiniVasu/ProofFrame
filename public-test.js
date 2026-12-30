@@ -41,6 +41,9 @@ try {
   };
   await p.getByText("View checkout").waitFor();
   await shot("main");
+  await p.getByText("Inspect AI result ↗").click();
+  assert.match(await p.locator(".detailProof").innerText(), /service fee/);
+  await p.keyboard.press("Escape");
   assert.equal(await p.locator("button.row").count(), 10);
   for (const [i, n] of [
     [3, "checkout"],
@@ -61,6 +64,7 @@ try {
   await shot("patched");
   await p.getByText("View checkout").click();
   await shot("fixed");
+  assert.equal(await p.locator(".vision").count(), 0);
   await p.keyboard.press("Escape");
   await p.setViewportSize({ width: 390, height: 844 });
   await shot("phone");

@@ -1,3 +1,4 @@
+import result from "./docs/nemotron.json";
 import { languages } from "./fixture.js";
 export const replay = document.querySelector("#root").dataset.replay === "yes";
 let runs = [],
@@ -40,7 +41,7 @@ export function subscribe(set, fail) {
   notify = set;
   play({ lang: "hi", fixed: false }, true).catch((e) => fail(e.message));
 }
-export function issue(f) {
+export function issue(f, withProof = false) {
   const link = document.createElement("a");
   link.download = "ProofFrame-" + f.title.replace(/[^a-z0-9]/gi, "-") + ".md";
   link.href = URL.createObjectURL(
@@ -50,6 +51,16 @@ export function issue(f) {
           "# " + f.title,
           "**Claim** " + f.claim,
           "**Observed** " + f.observed,
+          ...(withProof
+            ? [
+                result.model +
+                  " · " +
+                  result.observed +
+                  " [Saved model output](" +
+                  new URL("nemotron.json", location.href) +
+                  ")",
+              ]
+            : []),
           "**Reproduce** " + f.steps.join(" → "),
           "**Recommendation** " + f.fix,
           "[Source](" + new URL(f.source || f.url, location.href) + ")",

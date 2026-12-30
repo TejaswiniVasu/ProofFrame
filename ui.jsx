@@ -1,3 +1,4 @@
+import { VisionProof } from "./VisionProof.jsx";
 import { replay, play, subscribe, issue } from "./replay.js";
 import React, { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -141,6 +142,8 @@ function App() {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, []);
+  const originalVision =
+    replay && a?.sourceId === "hi0" && !a.running && !a.error;
   const audit = (
     <button
       className="primary"
@@ -364,6 +367,9 @@ function App() {
                     </button>
                   </div>
                 </div>
+              )}
+              {originalVision && tab === 0 && (
+                <VisionProof compact open={() => F(3)} />
               )}
               {a.error && <p className="error">Incomplete audit · {a.error}</p>}
               {a.running && (
@@ -612,6 +618,7 @@ function App() {
                     Open source ↗
                   </a>
                 </p>
+                {originalVision && f.i === 3 && <VisionProof />}
                 {f.fix && (
                   <>
                     <h3>Recommended next step</h3>
@@ -619,7 +626,7 @@ function App() {
                   </>
                 )}
                 <div className="actions">
-                  <button onClick={() => issue(f)}>
+                  <button onClick={() => issue(f, originalVision && f.i === 3)}>
                     <Download />
                     Issue brief
                   </button>

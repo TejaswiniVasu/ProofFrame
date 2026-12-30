@@ -691,3 +691,54 @@ a:focus-visible {
     transition: none !important;
   }
 }
+.vision {
+  background: #f4f1ff;
+  border: 1px solid #dcd5ff;
+  border-radius: 16px;
+  padding: 17px 22px;
+  margin: 15px 0;
+}
+.vision small {
+  color: #5844bf;
+  letter-spacing: 1px;
+}
+.vision h3 {
+  margin: 4px 0 0;
+}
+.summaryProof,
+.proofLinks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.summaryProof button {
+  font-size: 13px;
+  color: #5540c0;
+}
+.routeProof {
+  font-size: 13px;
+  color: #575d76;
+}
+.routeProof b {
+  font-size: 18px;
+  color: #182544;
+}
+.routeProof span {
+  margin: 0 8px;
+}
+.detailProof p {
+  color: #333650;
+  margin: 8px 0;
+}
+.proofLinks {
+  font-size: 12px;
+  color: #575d76;
+}
+.wide .pair img {
+  max-height: 24vh;
+}
+.wide .pair p {
+  min-height: 0;
+}
