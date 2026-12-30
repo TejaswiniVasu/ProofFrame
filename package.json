@@ -1,0 +1,25 @@
+{
+  "name": "proofframe",
+  "version": "1.0.0",
+  "description": "Compare product promises with browser evidence",
+  "main": "server.js",
+  "scripts": {
+    "test": "node contracts.js && node test.js && node smoke.js",
+    "start": "node --env-file-if-exists=.env server.js",
+    "build": "node build.js",
+    "captures": "node captures.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.97.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
